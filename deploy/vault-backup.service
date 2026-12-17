@@ -1,0 +1,10 @@
+[Unit]
+Description=Vault backup to USB flash drive
+
+[Service]
+Type=oneshot
+# Замените /usr/local/bin/vltr на фактический путь к бинарнику и укажите конфиг.
+ExecStart=/usr/local/bin/vltr auto --config %h/.config/vltr/config.toml
+
+[Install]
+WantedBy=default.target
